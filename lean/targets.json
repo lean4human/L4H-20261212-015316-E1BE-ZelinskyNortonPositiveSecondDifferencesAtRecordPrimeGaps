@@ -24,6 +24,30 @@
           "value": "该问题考察诺顿阈值长度的正二阶差分是否会在任意靠后的创纪录相邻素数间隙处再次出现。"
         }
       },
+      "review": {
+        "boundary_cases": "At index three the preceding threshold starts at index two, and the record test includes the gap ending at index two. The empty preceding product is one, and both the record test and positivity are strict.",
+        "correspondence": {
+          "conclusion": "For every natural bound a single eligible index attains or exceeds the bound, sets a new preceding-gap record and has a strictly positive signed second difference.",
+          "correspondence": "The one-based prime enumeration and exact rational products implement equation eighty. The integer gap and difference comparisons implement the printed definitions. The unbounded-index statement expresses infinitude among natural indices.",
+          "definitions": "Equation eighty on printed page thirty-five specifies the two consecutive prime products that strictly bracket two. The paragraphs on printed page forty-five specify the signed second difference and the record comparison.",
+          "hypotheses": "The threshold length starts at the second prime or later, so the signed second difference starts at index three. The comparison includes every earlier adjacent gap beginning with the gap from two to three.",
+          "reviewer": "site-review-_SozIqtPMVTl9g9grpqwI1TNTbPVlX6rY_X66JzpDd0",
+          "scope": "The frozen proposition is the complete positive assertion asked in Question Three. The same list also asks separate questions about negative differences, range and first differences.",
+          "source_statement": "Joshua Zelinsky’s Question Three in Section Five on printed page forty-five asks whether infinitely many prime indices have both a record-setting preceding gap and a positive second difference."
+        },
+        "dependencies": "The mathematical correspondence uses the definitions in Section Five, infinitude and reciprocal divergence of the primes, and the equivalence of infinitude and unboundedness for subsets of natural numbers. The Lean file imports Mathlib.",
+        "domains": "Prime indices, quantified bounds and crossing lengths are natural numbers. Threshold products are rational, while prime gaps and signed second differences use integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "3e6521cbf7b15449f2aa14339db039498854da2c75477ebe86b9e7dbd831d0f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5344726409e9623a6543792a90c3db15dcc2d956192c0b0225e43475f8c2854a"
+        },
+        "nonvacuity": "Prime infinitude ensures the enumeration is defined at every relevant index. The increasing and unbounded products over odd primes cross two uniquely without equality. Each bound still requires an index meeting both substantive tests.",
+        "preparer": "site-publication-2bb28d0f3ff825c179558d99f08228006d57770f",
+        "reviewer": "site-review-_SozIqtPMVTl9g9grpqwI1TNTbPVlX6rY_X66JzpDd0",
+        "source_sha256": "d731bd2aad644b6680b96082bcd112bdec4367f77f784c5afe3f0a72aba4a32a",
+        "target_digest": "7a850e71c35470d552147d995ed577b8f85bf991986856a1ac8c9fbcfd9df038"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "2bb28d0f3ff825c179558d99f08228006d57770f",
         "sha256": "d731bd2aad644b6680b96082bcd112bdec4367f77f784c5afe3f0a72aba4a32a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a850e71c35470d552147d995ed577b8f85bf991986856a1ac8c9fbcfd9df038"
     }
   }
