@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$.",
+      "id": "one_based_primes",
+      "lean_fragment": "let prime : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$. For each $n\\ge 2$, Norton’s length $a(n)$ is the positive integer $k$ determined by\n\n$$\\prod_{i=0}^{k-2}\\frac{p_{n+i}}{p_{n+i}-1}<2<\\prod_{i=0}^{k-1}\\frac{p_{n+i}}{p_{n+i}-1}.$$\n\nThe product with no factors is $1$.",
+      "id": "norton_threshold",
+      "lean_fragment": "let initialProduct : ℕ → ℕ → ℚ := fun n k =>\n    (Finset.range k).prod fun i =>\n      (prime (n + i) : ℚ) / ((prime (n + i) : ℚ) - 1)\n  let crossesTwo : ℕ → ℕ → Prop := fun n k =>\n    0 < k ∧ initialProduct n (k - 1) < 2 ∧ 2 < initialProduct n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The gap immediately before $p_n$ sets a record if it is strictly greater than every earlier gap between consecutive primes, including the gap from $2$ to $3$. Thus\n\n$$p_j-p_{j-1}<p_n-p_{n-1}\\qquad\\text{for every }2\\le j<n.$$",
+      "id": "strict_record_gap",
+      "lean_fragment": "let previousGap : ℕ → ℤ := fun n => (prime n : ℤ) - (prime (n - 1) : ℤ)\n  ∀ bound : ℕ, ∃ n : ℕ,\n    3 ≤ n ∧ bound ≤ n ∧\n    (∀ j : ℕ, 2 ≤ j → j < n → previousGap j < previousGap n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 3$, define the signed second difference $$f(n)=a(n+1)+a(n-1)-2a(n).$$ Are there infinitely many indices $n\\ge 3$ at which the gap immediately before $p_n$ sets a record and $f(n)>0$?",
+      "id": "signed_positive_difference",
+      "lean_fragment": "∃ aPrev aCurr aNext : ℕ,\n      crossesTwo (n - 1) aPrev ∧ crossesTwo n aCurr ∧ crossesTwo (n + 1) aNext ∧\n      0 < (aNext : ℤ) + (aPrev : ℤ) - 2 * (aCurr : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 3$, define the signed second difference $$f(n)=a(n+1)+a(n-1)-2a(n).$$ Are there infinitely many indices $n\\ge 3$ at which the gap immediately before $p_n$ sets a record and $f(n)>0$? Equivalently, does every $B\\in\\mathbb{N}$ admit an $n\\ge\\max\\{3,B\\}$ satisfying both conditions?",
+      "id": "infinitely_many_indices",
+      "lean_fragment": "∀ bound : ℕ, ∃ n : ℕ,\n    3 ≤ n ∧ bound ≤ n ∧\n    (∀ j : ℕ, 2 ≤ j → j < n → previousGap j < previousGap n) ∧\n    ∃ aPrev aCurr aNext : ℕ,\n      crossesTwo (n - 1) aPrev ∧ crossesTwo n aCurr ∧ crossesTwo (n + 1) aNext ∧\n      0 < (aNext : ℤ) + (aPrev : ℤ) - 2 * (aCurr : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2bb28d0f3ff825c179558d99f08228006d57770f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether for every natural bound there is an eligible index at or above that bound at which the gap before the prime is a new record and the signed second difference is positive.",
+      "credit": "Joshua Zelinsky posed Question Three in the published article. The article credits K. Norton with defining the threshold length for products of consecutive prime ratios.",
+      "motivation": "Zelinsky observed that the signed second differences of Norton’s prime-product threshold lengths can have either sign. He asked how often positive values occur immediately after a record gap between consecutive primes.",
+      "statement": "For $n\\ge 3$, define the signed second difference $$f(n)=a(n+1)+a(n-1)-2a(n).$$ Are there infinitely many indices $n\\ge 3$ at which the gap immediately before $p_n$ sets a record and $f(n)>0$? Equivalently, does every $B\\in\\mathbb{N}$ admit an $n\\ge\\max\\{3,B\\}$ satisfying both conditions?",
+      "title": "Zelinsky’s Question Three on Positive Norton Second Differences after Record Prime Gaps"
+    },
+    "zh": {
+      "contribution": "形式化陈述询问是否对每个自然数界，都能找到达到该界的合格素数指标，使该素数之前的间隙创下新纪录，并且有符号二阶差分为正。",
+      "credit": "约书亚·泽林斯基在发表的原文中提出第三问。原文将连续素数比值乘积的阈值长度定义归于 K. 诺顿。",
+      "motivation": "泽林斯基观察到诺顿素数乘积阈值长度的有符号二阶差分会出现正值和负值。他询问相邻素数间隙创下新纪录后，二阶差分取正值的情形是否会无限出现。",
+      "statement": "对 $n\\ge 3$，定义有符号二阶差分 $$f(n)=a(n+1)+a(n-1)-2a(n).$$ 是否有无穷多个指标 $n\\ge 3$，使紧接在 $p_n$ 之前的素数间隙创纪录，并且 $f(n)>0$？等价地，是否对每个 $B\\in\\mathbb{N}$，都存在 $n\\ge\\max\\{3,B\\}$ 同时满足这两个条件？",
+      "title": "创纪录素数间隙后的正诺顿二阶差分（泽林斯基第三问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015316-E1BE-ZelinskyNortonPositiveSecondDifferencesAtRecordPrimeGaps",
+  "review_scope": {
+    "boundary_cases": "At index three the preceding threshold starts at index two, and the record test includes the gap ending at index two. The empty preceding product is one, and both the record test and positivity are strict.",
+    "correspondence": {
+      "conclusion": "For every natural bound a single eligible index attains or exceeds the bound, sets a new preceding-gap record and has a strictly positive signed second difference.",
+      "correspondence": "The one-based prime enumeration and exact rational products implement equation eighty. The integer gap and difference comparisons implement the printed definitions. The unbounded-index statement expresses infinitude among natural indices.",
+      "definitions": "Equation eighty on printed page thirty-five specifies the two consecutive prime products that strictly bracket two. The paragraphs on printed page forty-five specify the signed second difference and the record comparison.",
+      "hypotheses": "The threshold length starts at the second prime or later, so the signed second difference starts at index three. The comparison includes every earlier adjacent gap beginning with the gap from two to three.",
+      "reviewer": "site-review-_SozIqtPMVTl9g9grpqwI1TNTbPVlX6rY_X66JzpDd0",
+      "scope": "The frozen proposition is the complete positive assertion asked in Question Three. The same list also asks separate questions about negative differences, range and first differences.",
+      "source_statement": "Joshua Zelinsky’s Question Three in Section Five on printed page forty-five asks whether infinitely many prime indices have both a record-setting preceding gap and a positive second difference."
+    },
+    "dependencies": "The mathematical correspondence uses the definitions in Section Five, infinitude and reciprocal divergence of the primes, and the equivalence of infinitude and unboundedness for subsets of natural numbers. The Lean file imports Mathlib.",
+    "domains": "Prime indices, quantified bounds and crossing lengths are natural numbers. Threshold products are rational, while prime gaps and signed second differences use integer arithmetic.",
+    "nonvacuity": "Prime infinitude ensures the enumeration is defined at every relevant index. The increasing and unbounded products over odd primes cross two uniquely without equality. Each bound still requires an index meeting both substantive tests.",
+    "preparer": "site-publication-2bb28d0f3ff825c179558d99f08228006d57770f",
+    "reviewer": "site-review-_SozIqtPMVTl9g9grpqwI1TNTbPVlX6rY_X66JzpDd0",
+    "source_sha256": "d731bd2aad644b6680b96082bcd112bdec4367f77f784c5afe3f0a72aba4a32a",
+    "target_digest": "7a850e71c35470d552147d995ed577b8f85bf991986856a1ac8c9fbcfd9df038"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Five, Question Three on printed page forty-five of On the Total Number of Prime Factors of an Odd Perfect Number.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the question. He credits K. Norton with the underlying prime product threshold length.",
+    "revision": "2bb28d0f3ff825c179558d99f08228006d57770f",
+    "sha256": "d731bd2aad644b6680b96082bcd112bdec4367f77f784c5afe3f0a72aba4a32a"
+  },
+  "source_digest": "d731bd2aad644b6680b96082bcd112bdec4367f77f784c5afe3f0a72aba4a32a",
+  "sources": {
+    "README.md": {
+      "sha256": "d731bd2aad644b6680b96082bcd112bdec4367f77f784c5afe3f0a72aba4a32a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let prime : ℕ → ℕ := fun n => Nat.nth Nat.Prime (n - 1)\n  let initialProduct : ℕ → ℕ → ℚ := fun n k =>\n    (Finset.range k).prod fun i =>\n      (prime (n + i) : ℚ) / ((prime (n + i) : ℚ) - 1)\n  let crossesTwo : ℕ → ℕ → Prop := fun n k =>\n    0 < k ∧ initialProduct n (k - 1) < 2 ∧ 2 < initialProduct n k\n  let previousGap : ℕ → ℤ := fun n => (prime n : ℤ) - (prime (n - 1) : ℤ)\n  ∀ bound : ℕ, ∃ n : ℕ,\n    3 ≤ n ∧ bound ≤ n ∧\n    (∀ j : ℕ, 2 ≤ j → j < n → previousGap j < previousGap n) ∧\n    ∃ aPrev aCurr aNext : ℕ,\n      crossesTwo (n - 1) aPrev ∧ crossesTwo n aCurr ∧ crossesTwo (n + 1) aNext ∧\n      0 < (aNext : ℤ) + (aPrev : ℤ) - 2 * (aCurr : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "7a850e71c35470d552147d995ed577b8f85bf991986856a1ac8c9fbcfd9df038"
+  },
+  "target_id": "proposition"
+}
