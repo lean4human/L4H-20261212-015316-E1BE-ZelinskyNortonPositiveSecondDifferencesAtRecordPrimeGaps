@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015316-E1BE-ZelinskyNortonPositiveSecondDifferencesAtRecordPrimeGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge 3$, define the signed second difference $$f(n)=a(n+1)+a(n-1)-2a(n).$$ Are there infinitely many indices $n\\ge 3$ at which the gap immediately before $p_n$ sets a record and $f(n)>0$? Equivalently, does every $B\\in\\mathbb{N}$ admit an $n\\ge\\max\\{3,B\\}$ satisfying both conditions?",
+          "title": "Zelinsky’s Question Three on Positive Norton Second Differences after Record Prime Gaps",
+          "value": "The question asks whether positive second differences of Norton’s threshold lengths recur at arbitrarily late record gaps between consecutive primes."
+        },
+        "zh": {
+          "statement": "对 $n\\ge 3$，定义有符号二阶差分 $$f(n)=a(n+1)+a(n-1)-2a(n).$$ 是否有无穷多个指标 $n\\ge 3$，使紧接在 $p_n$ 之前的素数间隙创纪录，并且 $f(n)>0$？等价地，是否对每个 $B\\in\\mathbb{N}$，都存在 $n\\ge\\max\\{3,B\\}$ 同时满足这两个条件？",
+          "title": "创纪录素数间隙后的正诺顿二阶差分（泽林斯基第三问）",
+          "value": "该问题考察诺顿阈值长度的正二阶差分是否会在任意靠后的创纪录相邻素数间隙处再次出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Five, Question Three on printed page forty-five of On the Total Number of Prime Factors of an Odd Perfect Number.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed the question. He credits K. Norton with the underlying prime product threshold length.",
+        "revision": "2bb28d0f3ff825c179558d99f08228006d57770f",
+        "sha256": "d731bd2aad644b6680b96082bcd112bdec4367f77f784c5afe3f0a72aba4a32a"
+      },
+      "state": "preparing",
+      "target_digest": "7a850e71c35470d552147d995ed577b8f85bf991986856a1ac8c9fbcfd9df038"
+    }
+  }
 }
